@@ -1,171 +1,42 @@
 "use client"
 import "./page.css"
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap"
+import { useRef, useState } from "react";
 import ReactLenis from "lenis/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger)
+import TypewriterTitle from "@/components/kokonutui/type-writer";
+import useGSAPHook from "@/lib/gsap";
+import Link from "next/link";
 
 export default function Home() {
-  const containerRef = useRef(null)
-  const heroRef = useRef(null)
-  const heroImageRef = useRef(null)
-  const heroImageElemntRef = useRef(null)
-  const heroMaskRef = useRef(null)
-  const heroGridRef = useRef(null)
-  const marker1Ref = useRef(null)
-  const marker2Ref = useRef(null)
-  const heroContentRef = useRef(null)
-  const scrollbarRef = useRef(null)
+  const containerRef = useRef<HTMLDivElement | null>(null)
+  const heroRef = useRef<HTMLDivElement | null>(null)
+  const heroImageRef = useRef<HTMLDivElement | null>(null)
+  const heroImageElemntRef = useRef<HTMLImageElement | null>(null)
+  const heroMaskRef = useRef<HTMLDivElement | null>(null)
+  const heroGridRef = useRef<HTMLDivElement | null>(null)
+  const marker1Ref = useRef<HTMLDivElement | null>(null)
+  const marker2Ref = useRef<HTMLDivElement | null>(null)
+  const heroContentRef = useRef<HTMLDivElement | null>(null)
+  const scrollbarRef = useRef<HTMLDivElement | null>(null)
+  const textRefs = useRef<(HTMLDivElement | null)[]>([])
 
-  useGSAP(() => {
-    const container = heroContentRef.current;
-    const heroContent = heroContentRef.current;
-    const heroImage = heroImageRef.current;
-    const heroImageElemnt = heroImageElemntRef.current;
-    const heroGrid = heroGridRef.current;
-    const scrollbar = scrollbarRef.current;
-    const marker1 = marker1Ref.current;
-    const marker2 = marker2Ref.current;
-    const mask = heroMaskRef.current;
+  const [headers, setHeaders] = useState<boolean[]>([])
 
-    const heroContentHeight = heroContent.offsetHeight;
-    const viewportheight = window.innerHeight;
-    const heroContentInstance = heroContentHeight - viewportheight;
+  useGSAPHook({
+    containerRef,
+    heroRef,
+    heroImageRef,
+    heroImageElemntRef,
+    heroMaskRef,
+    heroGridRef,
+    marker1Ref,
+    marker2Ref,
+    heroContentRef,
+    scrollbarRef,
+    textRefs,
+    setHeaders
+  })
 
-    const heroIMageHeight = heroImage.offsetheight;
-    const heroImageMovedHeight = heroIMageHeight - viewportheight;
-
-    const ease = (x) => x * x * (3 - 2 * x);
-
-    ScrollTrigger.create({
-      trigger: ".hero",
-      start: "top top",
-      end: `+=${window.innerHeight * 4}px`,
-      pin: true,
-      pinSpacing: true,
-      scrub: 1,
-      onUpdate: (self) => {
-        gsap.set(scrollbar, {
-          "--progress": self.progress
-        });
-
-        gsap.set(heroContent, {
-          y: -self.progress * heroContentInstance
-        });
-
-        let heroImageProgress;
-        if (self.progress <= 0.45) {
-          heroImageProgress = ease(self.progress / 0.45) * 0.65;
-        } else if (self.progress <= 0.75) {
-          heroImageProgress = 0.65;
-        } else {
-          heroImageProgress = 0.65 + ease((self.progress - 0.75) / 0.25) * 0.35
-        }
-
-        gsap.set(heroImage, {
-          y: heroImageProgress * heroContentInstance
-        })
-
-        let heroMaskScale;
-        let imageOverlayOpacity;
-        let heroImageSaturation;
-
-        if (self.progress <= 0.4) {
-          heroMaskScale = 2.5;
-          heroImageSaturation = 1;
-          imageOverlayOpacity = 0.35;
-        } else if (self.progress <= 0.5) {
-          const phaseProgress = ease((self.progress - 0.4) / 0.1)
-          heroMaskScale = 2.5 - phaseProgress * 1.5;
-          heroImageSaturation = 1 - phaseProgress;
-          imageOverlayOpacity = 0.35 + phaseProgress * 0.35;
-        } else if (self.progress <= 0.75) {
-          heroMaskScale = 1;
-          heroImageSaturation = 0;
-          imageOverlayOpacity = 0.7;
-        } else if (self.progress <= 0.85) {
-          const phaseProgress = ease((self.progress - 0.75) / 0.1)
-          heroMaskScale = 1 + phaseProgress * 1.5;
-          heroImageSaturation = phaseProgress;
-          imageOverlayOpacity = 0.7 - phaseProgress * 0.35;
-        } else {
-          heroMaskScale = 2.5;
-          heroImageSaturation = 1;
-          imageOverlayOpacity = 0.35
-        }
-
-        gsap.set(mask, {
-          scale: heroMaskScale
-        })
-
-        gsap.set(heroImage, {
-          "--overlay-opacity": imageOverlayOpacity
-        })
-
-        gsap.set(heroImage, {
-          filter: `saturate(${heroImageSaturation})`
-        })
-
-
-        let heroGridOpacity;
-
-        if (self.progress <= 0.475) {
-          heroGridOpacity = 0;
-        } else if (self.progress <= 0.5) {
-          heroGridOpacity = ease((self.progress - 0.475) / 0.025)
-        } else if (self.progress <= 0.75) {
-          heroGridOpacity = 1;
-        } else if (self.progress <= 0.775) {
-          heroGridOpacity = ease((self.progress - 0.75) / 0.025)
-        } else {
-          heroGridOpacity = 0;
-        }
-
-        gsap.set(heroGrid, {
-          opacity: heroGridOpacity
-        })
-
-        let marker1Opacity;
-        if (self.progress <= 0.5) {
-          marker1Opacity = 0;
-        } else if (self.progress <= 0.525) {
-          marker1Opacity = ease((self.progress - 0.5) / 0.025)
-        } else if (self.progress <= 0.7) {
-          marker1Opacity = 1;
-        } else if (self.progress <= 0.75) {
-          marker1Opacity = 1 - ease((self.progress - 0.7) / 0.05)
-        } else {
-          marker1Opacity = 0;
-        }
-
-        gsap.set(marker1, {
-          opacity: marker1Opacity
-        })
-
-        let marker2Opacity;
-        if (self.progress <= 0.55) {
-          marker2Opacity = 0;
-        } else if (self.progress <= 0.575) {
-          marker2Opacity = ease((self.progress - 0.55) / 0.025)
-        } else if (self.progress <= 0.7) {
-          marker2Opacity = 1;
-        } else if (self.progress <= 0.75) {
-          marker2Opacity = 1 - ease((self.progress - 0.7) / 0.05)
-        } else {
-          marker2Opacity = 0;
-        }
-
-        gsap.set(marker2, {
-          opacity: marker2Opacity
-        })
-
-      }
-    })
-
-  }, { scope: containerRef })
+  console.log(headers)
 
   return (
     <>
@@ -194,20 +65,50 @@ export default function Home() {
 
 
           <div className="hero-content" ref={heroContentRef}>
-            <div className="hero-content-block">
-              <h2>The Power of GSAP</h2>
-              <p>This is how you can make powerful scroll animations and bring your application to life. Scroll to see the magic for yourself!</p>
+            <div className="hero-content-block" >
+              <div className="hero-content-text" ref={(el) => textRefs.current[0] = el}>
+                {headers[0] && (
+
+                  <TypewriterTitle sequences={[{ text: "The Power Of GSAP", deleteAfter: false }]} autoLoop={false} typingSpeed={70} />
+                )}
+                <p>This is how you can make powerful scroll animations and bring your application to life. Scroll to see the magic for yourself!</p>
+              </div>
+            </div>
+            <div className="hero-content-block"
+            >
+              <div className="hero-content-text"
+                ref={(el) => textRefs.current[1] = el}
+              >
+                {headers[1] && (
+
+                  <TypewriterTitle sequences={[{ text: "Easy to Make", deleteAfter: false, pauseAfter: 500 }]} autoLoop={false} typingSpeed={70} />
+                )}
+                <p>All of the animations are controlled with a single scroll trigger from GSAP. the also I used "lenis" for smooth scroll animation!</p>
+              </div>
+            </div>
+            <div className="hero-content-block"
+            >
+              <div className="hero-content-text"
+                ref={(el) => textRefs.current[2] = el}
+              >
+                {headers[2] && (
+                  <TypewriterTitle sequences={[{ text: "Nice experience", deleteAfter: false, pauseAfter: 500 }]} typingSpeed={70} autoLoop={false} />
+                )}
+                <p>With a bunch of assets made with Figma and a high quality image from Unsplash, and you are ready to go...</p>
+              </div>
             </div>
             <div className="hero-content-block">
-              <h2>Easy to Make</h2>
-              <p>All of the animations are controlled with a single scroll trigger from GSAP. the also I used "lenis" for smooth scroll animation!</p>
-            </div>
-            <div className="hero-content-block">
-              <h2>Nice experience</h2>
-              <p>With a bunch of assets made with Figma and a high quality image from Unsplash, and you are ready to go...</p>
-            </div>
-            <div className="hero-content-block">
-              <h2>The End</h2>
+              <div className="hero-content-text"
+                ref={(el) => textRefs.current[3] = el}
+              >
+
+                {headers[3] && (
+                  <TypewriterTitle sequences={[{ text: "Hope you enjoyed!", deleteAfter: false, pauseAfter: 500 }]} typingSpeed={70} autoLoop={false} />
+                )}
+                <p>
+                  you can check the srouce code at <Link href={"https://github.com/amirsh2831"}>my github</Link> to use it in your own projects.
+                </p>
+              </div>
             </div>
           </div>
 
