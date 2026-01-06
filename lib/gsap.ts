@@ -1,6 +1,7 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React from "react";
 
 interface GsapHookProps {
   containerRef: React.RefObject<HTMLDivElement | null>;
@@ -14,6 +15,7 @@ interface GsapHookProps {
   marker2Ref: React.RefObject<HTMLDivElement | null>;
   heroMaskRef: React.RefObject<HTMLDivElement | null>;
   textRefs: React.RefObject<(HTMLDivElement | null)[]>;
+  setHeaders: React.Dispatch<React.SetStateAction<boolean[]>>
 }
 
 const useGSAPHook = (
@@ -34,7 +36,7 @@ const useGSAPHook = (
 ) => {
 
   const startTyping = (index: number) => {
-    setHeaders((prev) => {
+    setHeaders((prev: boolean[]) => {
       if (prev[index]) return prev;
 
       const next = [...prev];

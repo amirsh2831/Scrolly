@@ -66,9 +66,8 @@ export default function Home() {
 
           <div className="hero-content" ref={heroContentRef}>
             <div className="hero-content-block" >
-              <div className="hero-content-text" ref={(el) => textRefs.current[0] = el}>
+              <div className="hero-content-text" ref={(el) => { textRefs.current[0] = el }}>
                 {headers[0] && (
-
                   <TypewriterTitle sequences={[{ text: "The Power Of GSAP", deleteAfter: false }]} autoLoop={false} typingSpeed={70} />
                 )}
                 <p>This is how you can make powerful scroll animations and bring your application to life. Scroll to see the magic for yourself!</p>
@@ -77,7 +76,7 @@ export default function Home() {
             <div className="hero-content-block"
             >
               <div className="hero-content-text"
-                ref={(el) => textRefs.current[1] = el}
+                ref={(el) => { textRefs.current[1] = el }}
               >
                 {headers[1] && (
 
@@ -89,7 +88,7 @@ export default function Home() {
             <div className="hero-content-block"
             >
               <div className="hero-content-text"
-                ref={(el) => textRefs.current[2] = el}
+                ref={(el) => { textRefs.current[2] = el }}
               >
                 {headers[2] && (
                   <TypewriterTitle sequences={[{ text: "Nice experience", deleteAfter: false, pauseAfter: 500 }]} typingSpeed={70} autoLoop={false} />
@@ -99,7 +98,7 @@ export default function Home() {
             </div>
             <div className="hero-content-block">
               <div className="hero-content-text"
-                ref={(el) => textRefs.current[3] = el}
+                ref={(el) => { textRefs.current[3] = el }}
               >
 
                 {headers[3] && (
