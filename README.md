@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+### Scrolly
+scrolly is one of my weekend projects where I expoire the power of GSAP in scroll animations with a simple Next.js + Typescript app. The app is deployed on [Vercel](https://scrolly-nu.vercel.app/) and you can visit to see the effect yourseelf.
 
-## Getting Started
+#### GSAP
+GSAP helps you build lovely scroll animations and parallax effects easily. it's powerful useGSAP hook that comes with react helps you build customized and nice animations based on user scroll. Using GSAP's scrollTrigger I managed to controll multiple layers of scroll dependednt animations. also I used Lenis to get the smooth scrolling effect.
 
-First, run the development server:
+ #### Assets
+ the assets i used on this projects are some poorly made svg files made by me, in figma in just a few minutes, if you want to be more creative you can make your own too look nicer, but for the sake of this project I did not spend much time on it.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+ - Mask image (.svg)
+ - Grid image (.svg)
+ - Main background image (.jpeg) -> Must be high quality 
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
+### The Idea
+the idea is to use the scroll progress kindly given to us by GSAP and makes changes to multiple part of the UI in order to create an Spatial scene kind of like the old Call of Duty games. I used refs to controll these parts. the amazing thing is that all the animations except fot the type-writer effect on the heading are just controlled by a single scroll trigger. based on user progress I used refs to change the hero image **y**, the overlay opacity, the mask scale, the grid opacity and the markers animation.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+also for the heading I used an array of refs to make an scroll trigger for each one and make sure the animation only happens when the text is in the viewport and only once. for the animations I used **@kokonutui/type-writer** that is based on shadcn.
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+ <img width="1919" height="861" alt="image" src="https://github.com/user-attachments/assets/e749ae08-1390-4604-b4ff-44a33f1a834f" />
